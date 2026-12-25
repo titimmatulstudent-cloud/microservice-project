@@ -1,0 +1,31 @@
+<?php
+
+use App\Http\Controllers\Api\AuditTrailController;
+use App\Http\Controllers\Api\DisposisiLogController;
+use App\Http\Controllers\Api\DosenController;
+use App\Http\Controllers\Api\LaboratoriumController;
+use App\Http\Controllers\Api\LembagaController;
+use App\Http\Controllers\Api\LoginLogController;
+use App\Http\Controllers\Api\MahasiswaController;
+use App\Http\Controllers\Api\MatakuliahController;
+use App\Http\Controllers\Api\ProdiController;
+use App\Http\Controllers\Api\SesiJadwalController;
+use App\Http\Controllers\Api\TahunAjaranController;
+use App\Http\Controllers\Api\TataNaskahConfigController;
+use Illuminate\Support\Facades\Route;
+
+Route::prefix('v1')->group(function () {
+    Route::apiResource('prodis', ProdiController::class);
+    Route::apiResource('dosens', DosenController::class);
+    Route::apiResource('mahasiswas', MahasiswaController::class);
+    Route::apiResource('matakuliahs', MatakuliahController::class);
+    Route::apiResource('tahun-ajarans', TahunAjaranController::class);
+    Route::apiResource('laboratoriums', LaboratoriumController::class);
+    Route::apiResource('sesi-jadwals', SesiJadwalController::class);
+    Route::apiResource('lembagas', LembagaController::class);
+    Route::apiResource('tata-naskah-configs', TataNaskahConfigController::class);
+
+    Route::apiResource('audit-trails', AuditTrailController::class)->only(['index', 'show']);
+    Route::apiResource('disposisi-logs', DisposisiLogController::class)->only(['index', 'show']);
+    Route::apiResource('login-logs', LoginLogController::class)->only(['index', 'show']);
+});
