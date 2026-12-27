@@ -6,12 +6,15 @@ use Illuminate\Database\Eloquent\Model;
 
 class AuditTrail extends Model
 {
+    protected $connection = 'log';
+
     protected $table = 'audit_trails';
 
     public $timestamps = false;
 
     protected $fillable = [
         'user_identifier',
+        'role',
         'event',
         'table_name',
         'record_id',

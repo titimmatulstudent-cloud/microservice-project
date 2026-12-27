@@ -10,6 +10,7 @@ use App\Http\Controllers\Api\MahasiswaController;
 use App\Http\Controllers\Api\MatakuliahController;
 use App\Http\Controllers\Api\ProdiController;
 use App\Http\Controllers\Api\SesiJadwalController;
+use App\Http\Controllers\Api\SystemErrorLogController;
 use App\Http\Controllers\Api\TahunAjaranController;
 use App\Http\Controllers\Api\TataNaskahConfigController;
 use Illuminate\Support\Facades\Route;
@@ -28,4 +29,5 @@ Route::prefix('v1')->group(function () {
     Route::apiResource('audit-trails', AuditTrailController::class)->only(['index', 'show']);
     Route::apiResource('disposisi-logs', DisposisiLogController::class)->only(['index', 'show']);
     Route::apiResource('login-logs', LoginLogController::class)->only(['index', 'show']);
+    Route::apiResource('system-error-logs', SystemErrorLogController::class)->only(['index', 'show']);
 });

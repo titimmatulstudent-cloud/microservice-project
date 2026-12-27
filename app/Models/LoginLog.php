@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class LoginLog extends Model
 {
+    protected $connection = 'log';
+
     protected $table = 'login_logs';
 
     public $timestamps = false;
