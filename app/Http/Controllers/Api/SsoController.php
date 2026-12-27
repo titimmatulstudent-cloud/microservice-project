@@ -8,15 +8,16 @@ use App\Models\Karyawan;
 use App\Models\Mahasiswa;
 use App\Models\SsoRoleMapping;
 use App\Traits\ApiResponse;
+use App\Traits\RecordsLoginLog;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
 class SsoController extends Controller
 {
-    use ApiResponse;
+    use ApiResponse, RecordsLoginLog;
 
-    public function resolve(string $identifier): JsonResponse
+    public function resolve(Request $request, string $identifier): JsonResponse
     {
         $identifier = trim($identifier);
         $mapping = SsoRoleMapping::query()->with('prodi')->where('identifier', $identifier)->first();
@@ -26,8 +27,12 @@ class SsoController extends Controller
         $karyawan = Karyawan::query()->with('lembaga', 'strukturRel')->find($identifier);
 
         if (! $mapping && ! $mahasiswa && ! $dosen && ! $karyawan) {
+            $this->recordLoginLog($identifier, 'sso', 'gagal', $request);
+
             return $this->errorResponse('Pengguna tidak ditemukan', 404);
         }
+
+        $this->recordLoginLog($identifier, 'sso', 'berhasil', $request);
 
         $profiles = array_filter([
             'mahasiswa' => $mahasiswa,

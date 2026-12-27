@@ -65,7 +65,7 @@ return [
         ],
 
         'log' => [
-            'driver' => 'mysql',
+            'driver' => env('DB_LOG_DRIVER', 'mysql'),
             'url' => env('DB_LOG_URL'),
             'host' => env('DB_LOG_HOST', '127.0.0.1'),
             'port' => env('DB_LOG_PORT', '3306'),
