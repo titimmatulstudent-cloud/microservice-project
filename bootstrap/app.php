@@ -16,7 +16,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        $middleware->alias([
+            'sso.auth' => \App\Http\Middleware\SsoAuth::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
@@ -31,6 +33,7 @@ return Application::configure(basePath: dirname(__DIR__))
             return response()->json([
                 'success' => false,
                 'message' => 'Validasi gagal',
+                'data' => null,
                 'errors' => $e->errors(),
             ], 422);
         });
@@ -43,6 +46,8 @@ return Application::configure(basePath: dirname(__DIR__))
             return response()->json([
                 'success' => false,
                 'message' => 'Data tidak ditemukan',
+                'data' => null,
+                'errors' => null,
             ], 404);
         });
 
@@ -54,6 +59,8 @@ return Application::configure(basePath: dirname(__DIR__))
             return response()->json([
                 'success' => false,
                 'message' => 'Metode tidak diizinkan',
+                'data' => null,
+                'errors' => null,
             ], 405);
         });
     })->create();
